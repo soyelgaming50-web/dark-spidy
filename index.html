@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Spidy - Ultimate Kali Archive</title>
+    <style>
+        :root {
+            --primary-blue: #00d4ff;
+            --crystal-blue: #00e5ff;
+            --kali-glow: #0074D9;
+            --matrix-green: #00ff41;
+            --neon-pink: #ff00ff;
+            --deep-dark: #000814;
+        }
+
+        body {
+            background-color: var(--deep-dark);
+            background: 
+                linear-gradient(rgba(0, 8, 20, 0.9), rgba(0, 8, 20, 0.9)),
+                url('https://www.kali.org/images/kali-logo.svg') no-repeat center center fixed;
+            background-size: 30%;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0; padding: 0;
+            overflow-x: hidden;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Watermark Background */
+        body::before {
+            content: "DARK SPIDY";
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10vw;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.02);
+            z-index: -1;
+            letter-spacing: 15px;
+        }
+
+        #dragon-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000 url('https://www.kali.org/images/kali-logo.svg') no-repeat center center;
+            background-size: 50%;
+            display: none; flex-direction: column;
+            justify-content: flex-end; align-items: center;
+            z-index: 5000; padding-bottom: 100px;
+        }
+
+        .top-bar {
+            position: sticky; top: 0; z-index: 1000;
+            background: linear-gradient(90deg, #25D366, #128C7E);
+            padding: 12px; text-align: center;
+        }
+        .top-bar a { color: white; text-decoration: none; font-weight: bold; }
+
+        header { padding: 40px 20px; text-align: center; }
+
+        .kali-title {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            color: var(--primary-blue);
+            text-shadow: 0 0 20px var(--primary-blue), 0 0 40px var(--kali-glow);
+            font-weight: 900;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .owner-tag {
+            color: var(--crystal-blue); font-weight: bold; font-size: 1.4rem;
+            text-shadow: 0 0 10px var(--crystal-blue); display: block; margin-top: 5px;
+        }
+
+        .container { max-width: 1000px; margin: auto; padding: 20px; }
+
+        .action-btns { text-align: center; margin-bottom: 30px; }
+        .surprise-btn {
+            background: #ff9900; color: #000; padding: 12px 25px;
+            border-radius: 50px; font-weight: bold; border: none; cursor: pointer;
+            box-shadow: 0 0 15px #ff9900;
+        }
+        .hack-btn {
+            background: var(--matrix-green); color: #000; padding: 15px 40px;
+            border-radius: 10px; font-weight: 900; border: none; cursor: pointer;
+            box-shadow: 0 0 20px var(--matrix-green); font-size: 1.2em;
+        }
+
+        .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 30px 0; }
+        .course-card {
+            background: rgba(0, 31, 63, 0.75); border: 2px solid var(--primary-blue);
+            border-radius: 15px; padding: 20px; text-align: center; backdrop-filter: blur(5px);
+        }
+        .price { font-size: 2em; color: var(--matrix-green); font-weight: bold; display: block; }
+
+        .tool-box { background: rgba(0, 26, 51, 0.85); border-radius: 15px; padding: 20px; border: 1px solid var(--kali-glow); }
+        .tool-item {
+            padding: 15px; border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            cursor: pointer; display: flex; justify-content: space-between;
+            color: var(--neon-pink); font-weight: 600;
+        }
+        .tool-item:hover { background: rgba(0, 212, 255, 0.1); color: #fff; }
+
+        /* Enhanced Modal */
+        .details-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 5, 15, 0.98); display: none;
+            justify-content: center; align-items: center; z-index: 2000;
+        }
+        .details-box {
+            background: #001f3f; padding: 30px; border-radius: 20px;
+            width: 90%; max-width: 750px; border: 2px solid var(--primary-blue);
+            max-height: 85vh; overflow-y: auto;
+        }
+        .lang-section { margin-bottom: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .lang-title { color: var(--matrix-green); font-weight: bold; border-bottom: 1px solid #333; margin-bottom: 10px; }
+
+        footer { text-align: center; padding: 40px; opacity: 0.7; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+
+<div id="dragon-screen">
+    <button class="hack-btn" onclick="deactivateSurprise()">HACK</button>
+    <p style="color: var(--matrix-green); margin-top: 20px; font-family: monospace;">ACCESSING DARK SPIDY DATABASE...</p>
+</div>
+
+<div id="main-content">
+    <div class="top-bar">
+        <a href="https://chat.whatsapp.com/YOUR_LINK" target="_blank">🕷️ Join Dark Spidy Hacking Group 🕷️</a>
+    </div>
+
+    <header>
+        <div class="kali-title">KALI LINUX</div>
+        <span class="owner-tag">OWNER: SOYEL GAMING</span>
+    </header>
+
+    <div class="container">
+        <div class="action-btns">
+            <button class="surprise-btn" onclick="activateSurprise()">Click for a Surprise!</button>
+        </div>
+
+        <div class="course-grid">
+            <div class="course-card">
+                <h2 style="color: #ffcc00;">Mobile Kali</h2>
+                <span class="price">₹50</span>
+                <p>Learn Full NetHunter Setup</p>
+                <a href="https://wa.me/918609838892?text=mobile%20kali" style="color: #fff; text-decoration: none; font-weight: bold; background: var(--primary-blue); padding: 8px 20px; border-radius: 20px; display: inline-block;">Enroll Now</a>
+            </div>
+            <div class="course-card">
+                <h2 style="color: var(--primary-blue);">PC Kali</h2>
+                <span class="price">₹100</span>
+                <p>PC/Laptop Full Installation</p>
+                <a href="https://wa.me/918609838892?text=i%20need%20kali%20linux%20install%20full%20prosses" style="color: #fff; text-decoration: none; font-weight: bold; background: var(--primary-blue); padding: 8px 20px; border-radius: 20px; display: inline-block;">Enroll Now</a>
+            </div>
+        </div>
+
+        <div class="tool-box">
+            <h2 style="text-align: center; color: var(--primary-blue); margin-bottom: 20px;">🛠️ Professional Tool Arsenal</h2>
+            <div id="tool-list"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Developer: <strong>Soyel</strong> | Phone: +91 8609838892</p>
+        <p>© 2026 Dark Spidy Archive.</p>
+    </footer>
+</div>
+
+<div id="detailsOverlay" class="details-overlay">
+    <div class="details-box">
+        <h2 id="toolName" style="color: var(--primary-blue); text-align: center;"></h2>
+        
+        <div class="lang-section">
+            <div class="lang-title">🇬🇧 ENGLISH DETAILS</div>
+            <p id="descEn" style="white-space: pre-line; color: #eee; font-size: 0.95em;"></p>
+        </div>
+
+        <div class="lang-section">
+            <div class="lang-title">🇧🇩 BANGLA DETAILS</div>
+            <p id="descBn" style="white-space: pre-line; color: #eee; font-size: 0.95em;"></p>
+        </div>
+
+        <div style="text-align: center;">
+            <button onclick="closeDetails()" style="padding: 10px 30px; cursor: pointer; background: #ff4d4d; color: white; border: none; border-radius: 5px; font-weight: bold;">CLOSE</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const toolsData = [
+        { 
+            name: "Nmap", 
+            en: "Nmap (Network Mapper) is a free and open-source utility for network discovery and security auditing.\n• Scan Single IP: nmap 192.168.1.1\n• OS Detection: nmap -O [Target]\n• Aggressive Scan: nmap -A [Target]",
+            bn: "Nmap হলো নেটওয়ার্ক ডিসকভারি এবং সিকিউরিটি অডিটিং টুল।\n• সিঙ্গেল আইপি স্ক্যান: nmap 192.168.1.1\n• ওএস ডিটেকশন: nmap -O [Target]\n• এগ্রেসিভ স্ক্যান (সব তথ্যের জন্য): nmap -A [Target]"
+        },
+        { 
+            name: "Metasploit", 
+            en: "Metasploit is the world's most used penetration testing framework.\n• Launch: msfconsole\n• Search Exploit: search [software_name]\n• Use Exploit: use exploit/[path]",
+            bn: "Metasploit হলো বিশ্বের সবথেকে জনপ্রিয় পেনিট্রেশন টেস্টিং ফ্রেমওয়ার্ক।\n• চালু করতে: msfconsole\n• এক্সপ্লয়েট খুঁজতে: search [সফটওয়্যার_নাম]\n• এক্সপ্লয়েট ব্যবহার করতে: use exploit/[পাথ]"
+        },
+        { 
+            name: "SQLmap", 
+            en: "SQLmap is an open source penetration testing tool that automates the process of detecting and exploiting SQL injection flaws.\n• Scan URL: sqlmap -u [URL]\n• List DBs: sqlmap -u [URL] --dbs\n• Dump Table: sqlmap -u [URL] -D [DB] -T [Table] --dump",
+            bn: "SQLmap একটি অটোমেটেড টুল যা ডাটাবেসের SQL ইনজেকশন দুর্বলতা খুঁজে বের করে।\n• ইউআরএল স্ক্যান: sqlmap -u [URL]\n• ডাটাবেস লিস্ট দেখতে: sqlmap -u [URL] --dbs\n• তথ্য চুরি করতে: sqlmap -u [URL] -D [DB] -T [Table] --dump"
+        },
+        { 
+            name: "Wireshark", 
+            en: "Wireshark is a network protocol analyzer that lets you see what's happening on your network at a microscopic level.\n• Start: sudo wireshark\n• Filter Traffic: Type 'http' or 'tcp' in the filter bar.",
+            bn: "Wireshark হলো একটি নেটওয়ার্ক প্রোটোকল অ্যানালাইজার যা নেটওয়ার্কের প্রতিটি ট্র্যাফিক গভীরভাবে পর্যবেক্ষণ করে।\n• চালু করতে: sudo wireshark\n• ট্র্যাফিক ফিল্টার করতে: ফিল্টার বারে 'http' বা 'tcp' লিখুন।"
+        },
+        { 
+            name: "Burp Suite", 
+            en: "Burp Suite is a leading graphical tool for testing Web application security.\n• Key Use: Intercepting HTTP requests to modify data between browser and server.",
+            bn: "Burp Suite হলো ওয়েব অ্যাপ্লিকেশন সিকিউরিটি টেস্টিংয়ের সবথেকে পাওয়ারফুল টুল।\n• প্রধান কাজ: ব্রাউজার এবং সার্ভারের মাঝখানের রিকোয়েস্ট ইন্টারসেপ্ট (আটকানো) এবং পরিবর্তন করা।"
+        }
+    ];
+
+    function renderTools() {
+        const list = document.getElementById('tool-list');
+        toolsData.forEach(tool => {
+            const item = document.createElement('div');
+            item.className = 'tool-item';
+            item.innerHTML = `<span>${tool.name}</span> <span>👁️ View Details</span>`;
+            item.onclick = () => {
+                document.getElementById('toolName').innerText = tool.name;
+                document.getElementById('descEn').innerText = tool.en;
+                document.getElementById('descBn').innerText = tool.bn;
+                document.getElementById('detailsOverlay').style.display = 'flex';
+            };
+            list.appendChild(item);
+        });
+    }
+
+    function activateSurprise() {
+        document.getElementById('main-content').style.opacity = '0';
+        setTimeout(() => {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('dragon-screen').style.display = 'flex';
+        }, 500);
+    }
+
+    function deactivateSurprise() {
+        document.getElementById('dragon-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        setTimeout(() => { document.getElementById('main-content').style.opacity = '1'; }, 100);
+    }
+
+    function closeDetails() { document.getElementById('detailsOverlay').style.display = 'none'; }
+    window.onload = renderTools;
+</script>
+
+</body>
+</html>
